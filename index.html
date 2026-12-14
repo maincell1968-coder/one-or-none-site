@@ -35,6 +35,7 @@ header h1{font-size:clamp(20px,4.5vw,30px);letter-spacing:.38em;margin:38px 0 10
 header .sub{letter-spacing:.3em;text-transform:uppercase;font-size:13px;color:var(--muted);margin-left:auto;margin-right:auto}
 header .claim{margin-top:52px;font-size:clamp(19px,4vw,24px);font-weight:400;letter-spacing:.06em}
 header .claim em{font-style:normal;color:var(--seal)}
+header .claim span{display:block;white-space:nowrap;line-height:1.5}
 .tratto{width:64px;height:3px;background:var(--ink);margin:56px auto 0}
 .manifesto{font-size:clamp(20px,4.4vw,27px);line-height:1.65;font-weight:400}
 .manifesto p{margin-bottom:30px}
@@ -59,6 +60,7 @@ footer img{width:92px;height:92px;border-radius:6px}
 footer .firma{font-size:clamp(24px,5vw,34px);font-weight:500;letter-spacing:.22em;text-transform:uppercase;margin:40px 0 46px}
 footer nav{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;font-size:14px;letter-spacing:.18em;text-transform:uppercase}
 footer .small{margin-top:56px;font-size:13px;color:var(--muted)}
+footer .small span{display:block;white-space:nowrap;line-height:1.9}
 @media(max-width:560px){section{padding:60px 0}td:first-child{white-space:normal}ol.reqs li{grid-template-columns:40px 1fr}}
 </style>
 </head>
@@ -69,7 +71,7 @@ footer .small{margin-top:56px;font-size:13px;color:var(--muted)}
 <div class="ideo" aria-hidden="true">一或無</div>
 <h1>One Or None</h1>
 <p class="sub">The Human-AI Company</p>
-<p class="claim">One orchestrator. Agents. <em>Or nothing.</em></p>
+<p class="claim"><span>One orchestrator.</span><span>Agents.</span><span><em>Or nothing.</em></span></p>
 <div class="tratto" aria-hidden="true"></div>
 </header>
 
@@ -161,7 +163,7 @@ footer .small{margin-top:56px;font-size:13px;color:var(--muted)}
 <a href="https://github.com/maincell1968-coder">GitHub</a>
 <a href="mailto:stefano@oneornone.eu">stefano@oneornone.eu</a>
 </nav>
-<p class="small">One Or None <span class="ideo">一或無</span> — The Human-AI Company · Stefano Pirani</p>
+<p class="small"><span>One Or None <span class="ideo">一或無</span> — The Human-AI Company</span><span>Stefano Pirani</span></p>
 </footer>
 </main>
 </body>
