@@ -90,7 +90,7 @@ footer .small span{display:block;white-space:nowrap;line-height:1.9}
 <section>
 <h2><span class="n">01</span>The condition</h2>
 <div class="manifesto">
-<p>We are not looking for entrepreneurs. We are looking for craftsmen whom AI has given an army.</p>
+<p>This page explains a philosophy. It is not looking for partners.</p><p>No recruiting. No team to join. No project to pitch.</p><p>Only this: how a project with certain characteristics can be built by one orchestrator, with agents.</p>
 <p>Until yesterday there was only one choice: build a team, or remain nobody. Today there is a third way: be one.</p>
 </div>
 <p><span class="ideo">一或無</span> — one, or the void. It is not a slogan: it is an admission condition. A project stands only if <strong>a single human orchestrator</strong>, working with AI agents, can carry it whole. If it needs more people, it does not get built.</p>
@@ -161,7 +161,7 @@ footer .small span{display:block;white-space:nowrap;line-height:1.9}
 <p>An open editor to map golf courses for TCaddy. White, yellow and red tee distances only: no photos, no plans, no logos. Anyone can map their own course, in countries compatible with the Rules of Golf TCaddy is built on.</p>
 <p><a href="https://maincell1968-coder.github.io/tcaddy-courses/">Open the editor</a> · <a href="https://github.com/maincell1968-coder/tcaddy-courses">TCaddy Courses on GitHub</a></p>
 </div>
-<p>We take work from no one: we make possible projects that once required capital and teams almost nobody has.</p>
+<p>These are proofs, not an invitation. One Or None takes no partners and no commissions: it shows what one orchestrator can build.</p>
 </section>
 
 <section>
@@ -233,7 +233,7 @@ document.getElementById('checker-go').addEventListener('click',function(){
   var missing=NAMES.filter(function(n,i){return answers[i]<2;});
   var html='';
   if(score>=14){html='<p class="big one">One.</p><p>Your project has the bases.<br>One orchestrator can run it.</p>';}
-  else if(score>=9){html='<p class="big not">Not yet.</p><p>The shape is there.<br>These requirements are missing:</p><p>'+missing.map(function(m){return '· '+m;}).join('<br>')+'</p><p>Fix those, and ask again.<br>Or write to <a href="mailto:stefano@oneornone.eu">stefano@oneornone.eu</a>.</p>';}
+  else if(score>=9){html='<p class="big not">Not yet.</p><p>The shape is there.<br>These requirements are missing:</p><p>'+missing.map(function(m){return '· '+m;}).join('<br>')+'</p><p>Fix those, and ask again.</p>';}
   else{html='<p class="big not">None. For now.</p><p>This project still needs a team,<br>or a different shape.<br>These requirements are missing:</p><p>'+missing.map(function(m){return '· '+m;}).join('<br>')+'</p>';}
   html+='<p class="note">Score '+score+'/16 · Decide. Judge. Sign.</p>';
   out.innerHTML=html;
