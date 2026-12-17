@@ -61,7 +61,19 @@ footer .firma{font-size:clamp(24px,5vw,34px);font-weight:500;letter-spacing:.22e
 footer nav{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;font-size:14px;letter-spacing:.18em;text-transform:uppercase}
 footer .small{margin-top:56px;font-size:13px;color:var(--muted)}
 footer .small span{display:block;white-space:nowrap;line-height:1.9}
-@media(max-width:560px){section{padding:60px 0}td:first-child{white-space:normal}ol.reqs li{grid-template-columns:40px 1fr}}
+.checker{margin-top:48px;border:1px solid var(--line);background:#FFFDF8;padding:36px 34px}
+.checker h3{font-size:22px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.checker .q{padding:18px 0;border-top:1px solid var(--line)}
+.checker .q p{margin-bottom:12px}
+.checker button{font-family:inherit;font-size:14px;letter-spacing:.08em;padding:8px 20px;margin-right:8px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.checker button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.checker button:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
+.checker .verdict-btn{background:#1E4634;color:var(--paper);border-color:#1E4634;margin-top:24px;padding:12px 28px;font-size:15px}
+.checker .out{margin-top:24px}
+.checker .out .big{font-size:30px;font-weight:500;letter-spacing:.06em}
+.checker .out .big.one{color:#1E4634}
+.checker .out .big.not{color:var(--seal)}
+@media(max-width:560px){section{padding:60px 0}td:first-child{white-space:normal}ol.reqs li{grid-template-columns:40px 1fr}.checker{padding:28px 22px}}
 </style>
 </head>
 <body>
@@ -114,6 +126,13 @@ footer .small span{display:block;white-space:nowrap;line-height:1.9}
 <li><div><b>Continuous learning</b>The system improves with the orchestrator's feedback and with the data it produces.</div></li>
 <li><div><b>Human control</b>Critical decisions stay with one person, who answers for them.</div></li>
 </ol>
+<div class="checker" id="checker">
+<h3>Can your project be One Or None?</h3>
+<p>Eight requirements. Honest answers.<br>No AI judging you: only the rules.<br>Your answers stay in your browser.</p>
+<div id="checker-questions"></div>
+<button type="button" class="verdict-btn" id="checker-go">Give me the verdict</button>
+<div class="out" id="checker-out" aria-live="polite"></div>
+</div>
 </section>
 
 <section>
@@ -178,5 +197,48 @@ footer .small span{display:block;white-space:nowrap;line-height:1.9}
 <p class="small"><span>One Or None <span class="ideo">一或無</span> — The Human-AI Company</span><span>Stefano Pirani</span></p>
 </footer>
 </main>
+<script>
+(function(){
+var Q=[
+"Can the work be split into independent tasks, each given to a different agent?",
+"Does every agent have one clear mission?",
+"Is there one orchestrator who decides and signs?",
+"Is every activity traceable and verifiable?",
+"Can you measure what the human adds, and what the agents add?",
+"Are rules and knowledge documented, so an agent can be replaced?",
+"Does the system improve from feedback and its own data?",
+"Do critical decisions stay with a human who answers for them?"];
+var NAMES=["Modularity","Defined roles","One orchestrator","Transparency","Measurable results","Maintainability","Continuous learning","Human control"];
+var answers=[null,null,null,null,null,null,null,null];
+var box=document.getElementById('checker-questions');
+Q.forEach(function(q,i){
+  var d=document.createElement('div');d.className='q';
+  var p=document.createElement('p');p.innerHTML='<strong>'+(i+1)+'.</strong> '+q;d.appendChild(p);
+  [['Yes',2],['Partly',1],['No',0]].forEach(function(o){
+    var b=document.createElement('button');b.type='button';b.textContent=o[0];b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){
+      answers[i]=o[1];
+      var sibs=d.querySelectorAll('button');
+      sibs.forEach(function(s){s.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+    });
+    d.appendChild(b);
+  });
+  box.appendChild(d);
+});
+document.getElementById('checker-go').addEventListener('click',function(){
+  var out=document.getElementById('checker-out');
+  if(answers.indexOf(null)>=0){out.innerHTML='<p>Answer all eight first.<br>Honesty is requirement zero.</p>';return;}
+  var score=answers.reduce(function(a,b){return a+b;},0);
+  var missing=NAMES.filter(function(n,i){return answers[i]<2;});
+  var html='';
+  if(score>=14){html='<p class="big one">One.</p><p>Your project has the bases.<br>One orchestrator can run it.</p>';}
+  else if(score>=9){html='<p class="big not">Not yet.</p><p>The shape is there.<br>These requirements are missing:</p><p>'+missing.map(function(m){return '· '+m;}).join('<br>')+'</p><p>Fix those, and ask again.<br>Or write to <a href="mailto:stefano@oneornone.eu">stefano@oneornone.eu</a>.</p>';}
+  else{html='<p class="big not">None. For now.</p><p>This project still needs a team,<br>or a different shape.<br>These requirements are missing:</p><p>'+missing.map(function(m){return '· '+m;}).join('<br>')+'</p>';}
+  html+='<p class="note">Score '+score+'/16 · Decide. Judge. Sign.</p>';
+  out.innerHTML=html;
+});
+})();
+</script>
 </body>
 </html>
