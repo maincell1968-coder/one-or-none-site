@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Or None — Orchestrator Dashboard Demo</title>
+<style>
+:root{--paper:#F6F2EA;--ink:#171614;--green:#1E4634;--green2:#2C6B4F;--verm:#C3272B;--grey:#6B675F;--border:#DDD5C4;--card:#FFFDF8;--amber:#B7791F}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Helvetica,Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 32px;border-bottom:1px solid var(--border)}
+h1{font-family:Georgia,serif;font-weight:400;margin:0;font-size:34px}.seal{color:var(--verm);font-family:Georgia,serif;font-size:22px}
+.layout{display:grid;grid-template-columns:220px 1fr 340px;gap:20px;padding:24px 32px;max-width:1600px;margin:auto}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:20px}
+h2{font-family:Georgia,serif;font-weight:400;margin:0 0 14px;font-size:22px}
+.service{padding:12px;border-radius:10px;margin-bottom:8px}.service.active{background:var(--green);color:#fff}
+.gates{display:flex;gap:10px;flex-wrap:wrap}.gate{border:1px solid var(--border);border-radius:999px;padding:8px 14px;background:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}.ok{background:var(--green2)}.warn{background:var(--amber)}.bad{background:var(--verm)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metric{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px}
+.metric b{font-family:Georgia,serif;font-size:34px;font-weight:400;display:block}.metric span{color:var(--grey);font-size:14px}
+.issue{border-left:4px solid var(--amber);padding:10px 12px;margin-bottom:12px;background:#fff}.issue.high{border-color:var(--verm)}.issue.low{border-color:var(--green2)}
+.sev{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+button{border:1px solid var(--green);background:var(--green);color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;margin-right:8px}
+button.ghost{background:transparent;color:var(--green)}
+footer{padding:0 32px 28px;color:var(--grey);max-width:1600px;margin:auto}
+.example{color:var(--verm);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><div><h1>One Or None</h1><div>The orchestrator's dashboard — demo</div></div><div class="seal">一或無</div></header>
+<div class="layout">
+<aside><div class="card"><h2>Services</h2>
+<div class="service active"><b>Service One</b><br><small>your first project</small></div>
+<div class="service">Service Two<br><small>open source</small></div>
+<div class="service">Service Three<br><small>open source</small></div>
+<div class="service">Service Four<br><small>your site</small></div>
+</div><div class="card"><h2>The rule</h2><p>If everything is green,<br>you are done in ten seconds.</p></div></aside>
+<main>
+<div class="card"><h2>Gates</h2><div class="gates">
+<span class="gate"><span class="dot ok"></span>Security</span>
+<span class="gate"><span class="dot ok"></span>Server</span>
+<span class="gate"><span class="dot warn"></span>Product</span>
+<span class="gate"><span class="dot ok"></span>Quality</span>
+<span class="gate"><span class="dot warn"></span>Legal</span>
+</div><p class="example">Demo — no real data</p></div>
+<div class="card"><h2>Service One — yesterday</h2><div class="grid">
+<div class="metric"><b>—</b><span>Users, channel A</span></div>
+<div class="metric"><b>—</b><span>Users, channel B</span></div>
+<div class="metric"><b>—</b><span>New sign-ups</span></div>
+<div class="metric"><b>—</b><span>Default setups</span></div>
+<div class="metric"><b>—</b><span>Custom setups</span></div>
+<div class="metric"><b>—</b><span>Sessions completed</span></div>
+<div class="metric"><b>—</b><span>Reports generated</span></div>
+<div class="metric"><b>—</b><span>Site traffic</span></div>
+<div class="metric"><b>—</b><span>Cost of the day</span></div>
+</div></div>
+<div class="card"><h2>Publications</h2><p>Social posts and site updates, with times.<br>Only real, verified ones appear here.</p></div>
+</main>
+<aside><div class="card"><h2>Problems and proposals</h2>
+<div class="issue high"><div class="sev">High severity</div><p>Example: a drastic action without confirmation.</p><button>Approve</button><button class="ghost">Postpone</button></div>
+<div class="issue"><div class="sev">Medium severity</div><p>Example: live texts to correct.</p><button>Approve</button><button class="ghost">Postpone</button></div>
+<div class="issue low"><div class="sev">Low severity</div><p>Example: an improvement that can wait.</p><button>Approve</button><button class="ghost">Postpone</button></div>
+</div><div class="card"><h2>Not checked</h2><p>Here the dashboard declares what it did not look at. Always.</p></div></aside>
+</div>
+<footer>One Or None — decide, judge, sign. Open code; your data and keys stay on your computer.</footer>
+</body></html>
