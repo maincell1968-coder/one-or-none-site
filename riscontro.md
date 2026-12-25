@@ -57,6 +57,15 @@ Error: after many changes the owner asks "so is everything ready?" and the agent
 Question: what can I consider verified, what has not been verified, and what prevents me from using the result for its intended purpose? The answer distinguishes demonstrated results, failed proofs, missing proofs, derogations still open, and limits of use.
 Derogation: "I authorize closing this phase without a complete verdict. I accept that the work remains formally unverified and not authorized for real use."
 
+## The right weight
+RISCONTRO is a teaching method: it helps give things their right weight.
+Every blocked gate and every problem found gets a weight, with a one-sentence reason:
+- HIGH: it can harm people, data, money or real use. Deal with it now.
+- MEDIUM: close it before the next important step.
+- LOW: a proof is still missing, or the harm is small. It can wait.
+
+Weight decides what to do first, not whether a gate has passed. A low-weight gate without proof is still blocked.
+
 ## The final rule
 RISCONTRO does not certify that software is free of defects. It does not replace a programmer, specialist testing, or a security verification. It prevents something simpler and more frequent: confusing the confidence with which an agent answers with the quality of the work it produced.
 
