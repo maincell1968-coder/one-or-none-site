@@ -66,6 +66,24 @@ Every blocked gate and every problem found gets a weight, with a one-sentence re
 
 Weight decides what to do first, not whether a gate has passed. A low-weight gate without proof is still blocked.
 
+## Emergency brake
+
+> Faced with a danger, the agent may stop, never repair on its own initiative. A HIGH weight is not an authorisation.
+
+Think of a fire alarm: anyone may press the button, but the owner authorises the repairs.
+
+Faced with a HIGH and immediate danger, the agent may act without authorisation only to stop something. The action must meet all of these conditions:
+- it is on a list the owner approved beforehand;
+- it can be fully undone;
+- it does not delete data, publish, spend, write to others or remove protections;
+- it is reported at once: what the agent saw, what it stopped, what is not working in the meantime, how to undo it.
+
+It may do this alone: interrupt a job of its own that is going wrong; during a release the owner has already authorised, restore the previous version if the new one does not work.
+
+It must ask: to correct a database, change a password or edit a public text. And whenever it is in doubt.
+
+The gate stays BLOCKED and the weight stays HIGH until the owner has seen the proof. Whoever pulls the brake cannot declare the danger over.
+
 ## The final rule
 RISCONTRO does not certify that software is free of defects. It does not replace a programmer, specialist testing, or a security verification. It prevents something simpler and more frequent: confusing the confidence with which an agent answers with the quality of the work it produced.
 
