@@ -64,7 +64,14 @@ Every blocked gate and every problem found gets a weight, with a one-sentence re
 - MEDIUM: close it before the next important step.
 - LOW: a proof is still missing, or the harm is small. It can wait.
 
-Weight decides what to do first, not whether a gate has passed. A low-weight gate without proof is still blocked.
+Before assigning it, answer three questions:
+1. Is it reachable? Check whether the faulty part is actually used in the environment being considered. If it is not, the weight does not drop by itself: reassess how much it matters today and write why you change it or keep it. The problem stays on record.
+2. Today or tomorrow? The weight states today's risk. If the problem concerns a declared goal, add a second weight for that goal.
+3. Is it proven? Keep apart the verified defect (observed or reproduced), the assumed consequence (what it could cause) and the measured impact (what it does cause, with a figure). If use is not verified or the consequence is only assumed, the weight is provisional: write which proof is missing. A provisional weight counts like any other and is not lowered just because the proof is missing.
+
+Example: "Verified defect, assumed consequence: MEDIUM today, provisional, error log missing. HIGH for the goal of 1,000 users, confirmed: slowdown measured in the load test."
+
+Today's weight decides what to do first, not whether a gate has passed. A low-weight gate without proof is still blocked. The weight for the goal says what must be closed before getting there.
 
 ## Emergency brake
 
