@@ -73,6 +73,20 @@ Example: "Verified defect, assumed consequence: MEDIUM today, provisional, error
 
 Today's weight decides what to do first, not whether a gate has passed. A low-weight gate without proof is still blocked. The weight for the goal says what must be closed before getting there.
 
+## The right pace
+
+> Proofs cost as much as the risk.
+
+The method must not slow the work down. Before testing, choose the pace:
+- LIGHT: for a small fix, on a separate copy or fully undoable. Test only the part touched, plus one contrary case. The record is a few lines: what is proven, what is missing, one next step.
+- FULL: before merging the work into the main version or updating the live system. And always with personal data, money or irreversible operations. It takes all the tests, the independent check and the full record.
+
+Run the full set of tests once, before merging. If a check hangs or takes much longer than expected, the agent says so at once and proposes the shortest way forward.
+
+Broad reviews of the whole project belong to a separate reviewing agent, read-only, when the owner authorises them.
+
+The light pace does not remove any gate: those without proof stay BLOCKED, with their weight.
+
 ## Emergency brake
 
 > Faced with a danger, the agent may stop, never repair on its own initiative. A HIGH weight is not an authorisation.
