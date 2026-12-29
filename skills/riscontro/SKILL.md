@@ -26,6 +26,18 @@ To every delivery: something built, changed, configured or published, including 
 
 All nine gates are always examined. For a small job the record can be short, but no gate disappears: if it does not concern the work it is NOT APPLICABLE, with the reason.
 
+## Speed: proofs cost as much as the risk
+
+The method must not slow the work down. Before testing, choose the pace:
+
+- **Light pace** (a small fix, on a separate branch or fully undoable): only the tests of the part touched, plus one contrary case. No full test suite and no separate agent. A record of a few lines: what is proven, what is missing, one next step. Gates without proof are listed in one line as BLOCKED, with their weight.
+- **Full pace** (before merging into the main branch or updating the live system, or whenever personal data, money or irreversible operations are involved): all the tests and the independent check, with the full record.
+
+Rules:
+- Run the full test suite once, before merging, in the project environment that is already set up.
+- If a check hangs or takes much longer than expected, do not insist: say so at once and propose the shortest way forward.
+- Broad reviews of the whole project belong to a separate reviewing agent, read-only, when the project owner authorizes it. The building agent does not repeat them: it reads the report and verifies only the points that matter.
+
 ## The right weight
 
 Give every BLOCKED gate and every problem found a weight, with a one-sentence reason:
@@ -106,7 +118,7 @@ The gate stays BLOCKED and the weight stays HIGH until the project owner has see
 
 **On delivery.**
 - Your own tests count as the author's declaration. Gates 2 and 4 pass only when the project owner reports the outcome of their own test.
-- For gate 7, entrust the check to a separate agent, if available: give it the promise and the result, not your conclusions, and ask it to try to disprove you. If that is not possible, the gate stays BLOCKED. Rereading your own work is not independent proof.
+- For gate 7, at full pace, entrust the check to an agent that did not build the work, if available: give it the promise and the result, not your conclusions, and ask it to try to disprove you. If that is not possible, the gate stays BLOCKED. Rereading your own work is not independent proof.
 - If a test fails, report the failure even if you then fixed it, and repeat the tests the fix may have affected.
 
 **After the project owner's reply.** Update the states with what they saw and issue the verdict again.
